@@ -69,7 +69,8 @@ healthy() {
 # 3. wdrożenie
 log "wdrażam $tag (było: $current)"
 git checkout -q --detach "refs/tags/$tag"
-if $COMPOSE up -d --build && healthy; then
+# --pull --no-cache: świeży obraz bazowy i bieżące łatki apk/apt (nie stare warstwy z cache)
+if $COMPOSE build --pull --no-cache && $COMPOSE up -d && healthy; then
   log "wdrożono $tag"
   exit 0
 fi
@@ -77,5 +78,5 @@ fi
 # 4. rollback
 log "$tag nie przeszedł testu zdrowia - wracam do $current"
 git checkout -q --detach "$previous"
-$COMPOSE up -d --build || true
+$COMPOSE build && $COMPOSE up -d || true
 exit 1

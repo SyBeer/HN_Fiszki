@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.14.3 - 2026-12-13
+- Bezpieczeństwo (raport VPS 2026-12-12): obrazy dostają bieżące łatki - `apk upgrade` (nginx), `apt-get upgrade` i usunięty `pip` z kontenera wyników (niósł podatne urllib3/msgpack).
+- Auto-deploy buduje z `--pull --no-cache`, więc każde wydanie ma świeży obraz bazowy zamiast warstw z cache.
+
 ## 1.14.2 - 2026-11-27
 - Bezpieczeństwo: obraz bazowy `nginx:1.29-alpine` (gałąź bez poprawek, 58 podatności HIGH/CRITICAL wg Trivy) zamieniony na `nginx:stable-alpine` (nginx 1.30, Alpine 3.24, 6 podatności); przebudowa z `--pull` dostaje odtąd bieżące łatki.
 

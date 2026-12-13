@@ -1,5 +1,8 @@
 FROM nginx:stable-alpine
 
+# łatki bezpieczeństwa Alpine, które nie trafiły jeszcze do obrazu bazowego
+RUN apk upgrade --no-cache
+
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY html/ /usr/share/nginx/html/
 

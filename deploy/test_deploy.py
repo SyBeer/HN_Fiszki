@@ -74,7 +74,7 @@ class DeployTest(unittest.TestCase):
         r = self.run_deploy()
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertEqual(self.deployed(), "v1.1.0")
-        self.assertEqual(self.compose_calls(), ["up -d --build @ v1.1.0"])
+        self.assertEqual(self.compose_calls(), ["build --pull --no-cache @ v1.1.0", "up -d @ v1.1.0"])
 
     def test_same_version_does_nothing(self):
         self.publish("v1.0.0")
@@ -122,7 +122,7 @@ class DeployTest(unittest.TestCase):
         r = self.run_deploy()
         self.assertNotEqual(r.returncode, 0)
         self.assertEqual(self.deployed(), "v1.0.0")
-        self.assertEqual(self.compose_calls(), ["up -d --build @ v1.1.0", "up -d --build @ v1.0.0"])
+        self.assertEqual(self.compose_calls(), ["build --pull --no-cache @ v1.1.0", "up -d @ v1.1.0", "build @ v1.0.0", "up -d @ v1.0.0"])
 
     def test_tag_missing_in_git_fails(self):
         self.publish("v9.9.9")
